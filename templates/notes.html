@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create a New Note</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">{{ form.title.label }} {{ form.title(class="form-control") }}</div>
+    <div class="mb-3">{{ form.content.label }} {{ form.content(class="form-control") }}</div>
+    {{ form.submit(class="btn btn-success") }}
+</form>
+
+<h3 class="mt-5">Your Notes</h3>
+<ul class="list-group">
+    {% for note in notes %}
+        <li class="list-group-item">
+            <strong>{{ note.title }}</strong><br>
+            {{ note.content }}<br>
+            <a href="{{ url_for('edit_note', note_id=note.id) }}" class="btn btn-sm btn-primary mt-2">Edit</a>
+            <a href="{{ url_for('delete_note', note_id=note.id) }}" class="btn btn-sm btn-danger mt-2">Delete</a>
+        </li>
+    {% else %}
+        <p>No notes yet.</p>
+    {% endfor %}
+</ul>
+{% endblock %}
